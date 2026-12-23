@@ -3,6 +3,7 @@ export const profile = {
   chineseName: '李梦琦',
   email: 'mengqili1@link.cuhk.edu.cn',
   github: 'https://github.com/ElementQi',
+  scholar: 'https://scholar.google.com/citations?user=v5vZYvUAAAAJ',
   advisor: { name: 'Xiao Li', url: 'https://www.xiao-li.org/' },
   institution: 'The Chinese University of Hong Kong, Shenzhen',
 };
