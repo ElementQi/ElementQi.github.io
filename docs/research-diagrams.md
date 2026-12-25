@@ -2,6 +2,12 @@
 
 The diagrams on `/research/` are original explanations based on the full public papers. They replace the earlier decorative sketches. The homepage presents the selected contributions in plain language; readers can choose to visit the research page for technical detail.
 
+## Looped KV
+
+The plot uses the Ouro-1.4B merged-token row of [Table D.12](https://arxiv.org/html/2612.41143v1#A4.T12). It reports the difference in MMLU-Pro option accuracy in percentage points, policy 1133 minus 1222. With a shared native prefix the estimate is +4.38 [+3.13, +5.64]. With each policy building its own prefix the estimate is −8.04 [−9.52, −6.61].
+
+The authors averaged ten answer orders within each of 1,280 questions. The simultaneous 95% intervals use 50,000 paired bootstrap draws at the question level and a Bonferroni correction across 24 contrasts. The SVG maps the published values directly to a common linear scale from −10 to +10. These are results from the paper. The website does not rerun the experiment.
+
 ## SePT
 
 Source: [arXiv:2510.18814v4](https://arxiv.org/html/2510.18814v4), especially Algorithm 1, Equation 1, Proposition 1, Theorem 1, §3.3, and Appendix B.1. The downloaded PDF has 31 pages. The figure shows questions from the task dataset, responses sampled by the current model snapshot, fresh question-response pairs, SFT, and a feedback arrow that refreshes the generator after updating the model. No answer-based selection, reward model, or external teacher is introduced.

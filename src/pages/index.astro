@@ -1,10 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { profile, publications } from '../data/profile';
-const summaries = {
-  sept: 'A study of reward-free self-training for language model reasoning using self-generated responses.',
-  streambp: 'Memory-efficient backpropagation for long-sequence training, preserving the exact mathematical gradient.',
-};
 ---
 <Layout>
   <main id="main" class="home-page">
@@ -20,11 +16,11 @@ const summaries = {
     <section class="featured-section wrap" id="work" aria-labelledby="work-title">
       <h2 id="work-title">Selected publications</h2>
       {publications.map(paper => <article class="featured-entry" aria-labelledby={`${paper.id}-title`}>
-        <div class="publication-meta"><strong>{paper.name}</strong><span>{paper.venue}{paper.id === 'sept' ? ` · ${paper.year}` : ''}</span></div>
+        <div class="publication-meta"><strong>{paper.name}</strong><span>{paper.venue}{paper.venue === 'Preprint' && ` · ${paper.year}`}</span></div>
         <div class="publication-body">
         <h3 id={`${paper.id}-title`}><a href={paper.paper}>{paper.title}</a></h3>
         <p class="authors">{paper.authors.map((author, i) => <>{i > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}</>)}</p>
-        <p class="publication-summary">{summaries[paper.id as keyof typeof summaries]}</p>
+        <p class="publication-summary">{paper.highlight}</p>
         <div class="featured-links"><a href={paper.paper}>Paper</a><a href={paper.code}>Code</a><a href={`/research/#${paper.id}-title`}>Method details</a></div>
         </div>
       </article>)}

@@ -15,7 +15,7 @@ import { profile, publications } from '../data/profile';
         {publications.map((paper, index) => <article class="paper" aria-labelledby={`${paper.id}-title`}>
           <PaperArt kind={paper.id} />
           <div class="paper-content">
-            <div class="paper-meta"><span class:list={['venue', { 'venue-accent': paper.id === 'streambp' }]}>{paper.venue}{paper.id === 'sept' ? ` · ${paper.year}` : ''}</span><span>{paper.topic}</span><span class="paper-number">0{index + 1}</span></div>
+            <div class="paper-meta"><span class:list={['venue', { 'venue-accent': paper.id === 'streambp' }]}>{paper.venue}{paper.venue === 'Preprint' && ` · ${paper.year}`}</span><span>{paper.topic}</span><span class="paper-number">0{index + 1}</span></div>
             <h3 id={`${paper.id}-title`}><a href={paper.paper}>{paper.title}</a></h3>
             <p class="authors">{paper.authors.map((author, i) => <>{i > 0 && ', '}{author === profile.name ? <strong>{author}</strong> : author}</>)}</p>
             <p class="paper-description">{paper.description}</p>

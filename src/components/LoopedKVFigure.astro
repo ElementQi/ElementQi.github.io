@@ -1,0 +1,41 @@
+---
+// arXiv:2612.41143v1, Table D.12. Merged-token accuracy difference, 1133 minus 1222.
+const rows = [
+  { label: 'Both read Ouro’s prefix', gap: 4.38, low: 3.13, high: 5.64 },
+  { label: 'Each policy builds its own', gap: -8.04, low: -9.52, high: -6.61 },
+];
+const x = (value: number) => 180 + 15 * value;
+const signed = (value: number, digits = 2) => (value > 0 ? '+' : value < 0 ? '−' : '') + Math.abs(value).toFixed(digits);
+---
+<p class="diagram-kicker">Ouro-1.4B · MMLU-Pro</p>
+<svg viewBox="0 0 360 186" role="img" aria-labelledby="kv-title" aria-describedby="kv-desc" fill="none">
+  <title id="kv-title">Accuracy difference between cache policies 1133 and 1222</title>
+  <desc id="kv-desc">
+    In percentage points, 1133 minus 1222, with simultaneous 95% confidence intervals.
+    {rows.map(row => `${row.label}. Difference ${signed(row.gap)}, interval ${signed(row.low)} to ${signed(row.high)}.`).join(' ')}
+  </desc>
+  <g font-size="12" text-anchor="middle">
+    <text x="180" y="15" font-weight="600">Accuracy gap in percentage points (1133 − 1222)</text>
+    <path d="M180 52 V138" stroke="currentColor" stroke-dasharray="3 2" />
+    {rows.map((row, i) => (
+      <g transform={`translate(0 ${i * 60})`}>
+        <text x="8" y="43" text-anchor="start">{row.label}</text>
+        <text x="352" y="43" text-anchor="end" font-weight="600">{signed(row.gap)} [{signed(row.low)}, {signed(row.high)}]</text>
+        <g stroke="currentColor">
+          <path d="M30 65 H330" opacity=".32" />
+          <path d={`M${x(row.low)} 65 H${x(row.high)} M${x(row.low)} 60 v10 M${x(row.high)} 60 v10`} stroke-width="2" />
+        </g>
+        <circle cx={x(row.gap)} cy="65" r="4.5" fill="currentColor" />
+      </g>
+    ))}
+    {[-10, -5, 0, 5, 10].map(tick => <text x={x(tick)} y="153">{signed(tick, 0)}</text>)}
+    <text x="30" y="178" text-anchor="start">← 1222 leads</text>
+    <text x="330" y="178" text-anchor="end">1133 leads →</text>
+  </g>
+</svg>
+<figcaption id="method-looped-kv-caption">
+  <strong>Who builds the cache changes which policy wins.</strong>
+  <span>Each digit selects the pass that supplies earlier tokens’ keys and values. Both policies keep two of four writes per token.</span>
+  <span>Each point averages 1,280 questions with ten answer orders per question. Whiskers show simultaneous 95% confidence intervals for merged-token scoring.</span>
+  <a href="https://arxiv.org/html/2612.41143v1#A4.T12">Table D.12 · Accuracy differences ↗</a>
+</figcaption>

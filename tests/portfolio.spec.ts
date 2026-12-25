@@ -22,9 +22,10 @@ test('theme persists and copy actions work', async ({ page, context }) => {
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('button', { name: 'Cite', exact: true }).first().click();
-  await expect(page.locator('.toast')).toHaveText('SePT citation copied');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('li2026modelhelpitselfrewardfree');
+  const paper = page.getByRole('article', { name: /Good Readers Can Be Poor Writers/ });
+  await paper.getByRole('button', { name: 'Cite', exact: true }).click();
+  await expect(page.locator('.toast')).toHaveText('Looped KV citation copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('eprint = {2612.41143}');
   await page.goto('/');
   await page.getByRole('button', { name: 'Copy email' }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('mengqili1@link.cuhk.edu.cn');
@@ -45,7 +46,7 @@ test('StreamBP chunk selection retains the causal prefix and updates the gradien
 
 test('paper disclosures expose the overview and citation', async ({ page }) => {
   await page.goto('/research/');
-  const paper = page.locator('.paper').first();
+  const paper = page.getByRole('article', { name: /A Model Can Help Itself/ });
   await paper.locator('.paper-summary > summary').click();
   await expect(paper.getByText('Self-evolving Post-Training alternates', { exact: false })).toBeVisible();
   await paper.locator('.citation > summary').click();
@@ -55,7 +56,7 @@ test('paper disclosures expose the overview and citation', async ({ page }) => {
 test('clipboard denial opens a readable manual citation fallback', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('denied')) } }));
   await page.goto('/research/');
-  await page.getByRole('button', { name: 'Cite', exact: true }).first().click();
+  await page.getByRole('article', { name: /A Model Can Help Itself/ }).getByRole('button', { name: 'Cite', exact: true }).click();
   await expect(page.locator('#citation-sept pre')).toBeVisible();
   await expect(page.locator('.toast')).toContainText('Copy unavailable');
 });
@@ -112,11 +113,14 @@ test('light, dark, mobile, and CV pages pass automated accessibility checks', as
 test('homepage leads with contributions and keeps technical detail optional', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.intro')).toContainText('machine learning research and software development');
-  await expect(page.locator('.featured-entry')).toHaveCount(2);
-  await expect(page.locator('.featured-entry').first().locator('.authors strong')).toHaveText('Mengqi Li');
+  const latest = page.locator('.featured-entry').first();
+  await expect(latest.locator('h3 a')).toHaveAttribute('href', 'https://arxiv.org/abs/2612.41143');
+  await expect(latest.locator('.authors strong')).toHaveText('Mengqi Li');
   await expect(page.locator('.personal-copy')).toContainText('like to explore');
   await expect(page.locator('.paper-art')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Papers & research details' }).click();
-  await expect(page).toHaveURL(/\/research\/$/);
-  await expect(page.locator('.paper')).toHaveCount(2);
+  await latest.getByRole('link', { name: 'Method details' }).click();
+  await expect(page).toHaveURL(/\/research\/#looped-kv-title$/);
+  const paper = page.getByRole('article', { name: /Good Readers Can Be Poor Writers/ });
+  await expect(paper.getByRole('link', { name: 'Code' })).toHaveAttribute('href', 'https://github.com/ElementQi/looped-kv');
+  await expect(paper.getByRole('img', { name: /1133 and 1222/ })).toBeVisible();
 });

@@ -20,7 +20,7 @@ Open **http://127.0.0.1:4321**. To check and build the site, run `npm run build`
 - `src/pages/research.astro`: full paper entries, diagrams, and citations.
 - `src/pages/cv.astro`: academic CV; **Print / Save PDF** uses a dedicated print layout.
 - `src/styles/global.css`: layout, colors, typography, and responsive behavior.
-- `src/components/PaperArt.astro`: SePT workflow and interactive StreamBP chunk diagram; see [diagram sources](docs/research-diagrams.md).
+- `src/components/PaperArt.astro` and `src/components/LoopedKVFigure.astro`: research figures for Looped KV, SePT, and StreamBP. See [diagram sources](docs/research-diagrams.md).
 - `public/social.png`: social sharing image.
 
 The academic CV is rebuilt from the relevant background in the older CV and current public publication records. Review its content before publishing. The original visa PDF is not included. Source links and content decisions are recorded in [docs/content-sources.md](docs/content-sources.md).
